@@ -61,6 +61,7 @@ class StreamService : Service() {
     private var audioSource: AudioSource? = null
     private var localVideoTrack: VideoTrack? = null
     private var localAudioTrack: AudioTrack? = null
+    private var isFrontCamera = true
 
     override fun onCreate() {
         super.onCreate()
@@ -236,7 +237,21 @@ class StreamService : Service() {
     }
 
     private fun switchCamera() {
-        (videoCapturer as? CameraVideoCapturer)?.switchCamera(null)
+        val capturer = videoCapturer as? CameraVideoCapturer ?: return
+        isFrontCamera = !isFrontCamera
+        val enumerator = Camera2Enumerator(this)
+        val targetName = enumerator.deviceNames.firstOrNull { name ->
+            if (isFrontCamera) enumerator.isFrontFacing(name) else enumerator.isBackFacing(name)
+        }
+        val handler = object : CameraVideoCapturer.CameraSwitchHandler {
+            override fun onCameraSwitchDone(isFront: Boolean) {}
+            override fun onCameraSwitchError(error: String?) {}
+        }
+        if (targetName != null) {
+            capturer.switchCamera(handler, targetName)
+        } else {
+            capturer.switchCamera(handler)
+        }
     }
 
     private fun stopStreaming() {
