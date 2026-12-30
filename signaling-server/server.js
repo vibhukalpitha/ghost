@@ -1,6 +1,6 @@
 const { WebSocketServer, WebSocket } = require('ws');
 
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT || 8081;
 const HOST = '0.0.0.0';
 
 const wss = new WebSocketServer({ port: PORT, host: HOST });
@@ -51,7 +51,7 @@ wss.on('connection', (ws, req) => {
     }
 
     // Control actions from viewer -> phone
-    if (msg.action === 'START_STREAM' || msg.action === 'STOP_STREAM') {
+    if (msg.action === 'START_STREAM' || msg.action === 'STOP_STREAM' || msg.action === 'SWITCH_CAMERA') {
       console.log(`[Command] ${ws.role || 'unknown'} -> phone: ${msg.action}`);
       if (clients.phone && clients.phone.readyState === WebSocket.OPEN) {
         sendJson(clients.phone, { action: msg.action });

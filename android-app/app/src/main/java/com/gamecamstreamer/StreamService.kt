@@ -17,6 +17,7 @@ import org.json.JSONObject
 import org.webrtc.AudioSource
 import org.webrtc.AudioTrack
 import org.webrtc.Camera2Enumerator
+import org.webrtc.CameraVideoCapturer
 import org.webrtc.DataChannel
 import org.webrtc.DefaultVideoDecoderFactory
 import org.webrtc.DefaultVideoEncoderFactory
@@ -134,6 +135,7 @@ class StreamService : Service() {
                 when (msg.optString("action")) {
                     "START_STREAM" -> startStreaming()
                     "STOP_STREAM" -> stopStreaming()
+                    "SWITCH_CAMERA" -> switchCamera()
                 }
 
                 when (msg.optString("type")) {
@@ -231,6 +233,10 @@ class StreamService : Service() {
                 broadcastStatus("Streaming", true)
             }
         }, MediaConstraints())
+    }
+
+    private fun switchCamera() {
+        (videoCapturer as? CameraVideoCapturer)?.switchCamera(null)
     }
 
     private fun stopStreaming() {

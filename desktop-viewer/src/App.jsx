@@ -5,7 +5,7 @@ const RTC_CONFIG = {
 };
 
 export default function App() {
-  const [wsUrl, setWsUrl] = useState('ws://localhost:8080');
+  const [wsUrl, setWsUrl] = useState('ws://192.168.1.203:8081');
   const [serverConnected, setServerConnected] = useState(false);
   const [phoneOnline, setPhoneOnline] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -153,6 +153,10 @@ export default function App() {
     cleanupPeerConnection();
   };
 
+  const handleSwitchCamera = () => {
+    sendWs({ action: 'SWITCH_CAMERA' });
+  };
+
   const toggleMute = () => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
@@ -257,6 +261,13 @@ export default function App() {
             disabled={!serverConnected || !isStreaming}
           >
             Stop Stream
+          </button>
+          <button
+            className="btn"
+            onClick={handleSwitchCamera}
+            disabled={!serverConnected || !isStreaming}
+          >
+            Switch Camera
           </button>
         </div>
 
