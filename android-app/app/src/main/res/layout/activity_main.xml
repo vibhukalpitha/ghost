@@ -59,4 +59,14 @@
         android:text="Disconnect"
         android:textColor="#E6EDF3" />
 
+    <Button
+        android:id="@+id/btnDevSettings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#21262D"
+        android:padding="14dp"
+        android:text="Wireless Debugging Settings"
+        android:textColor="#8B949E" />
+
 </LinearLayout>

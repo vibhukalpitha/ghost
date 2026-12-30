@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -67,6 +68,18 @@ class MainActivity : AppCompatActivity() {
                 action = StreamService.ACTION_DISCONNECT
             }
             startService(intent)
+        }
+
+        findViewById<Button>(R.id.btnDevSettings).setOnClickListener {
+            try {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+            } catch (_: Exception) {
+                Toast.makeText(
+                    this,
+                    "Enable Developer Options in Settings > About phone first",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
     }
 
